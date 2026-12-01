@@ -26,7 +26,6 @@
 </svelte:head>
 
 <header class="site-header">
-  <a class="wordmark" href="#top">najova<span>.</span></a>
   <nav aria-label="Main navigation">
     <a href="#about">About</a>
     <a href="#features">Features</a>
@@ -80,8 +79,3 @@
     <a href="https://docs.najova.com/" target="_blank" rel="noreferrer">Read the documentation ↗</a>
   </div>
 </main>
-
-<footer class="site-footer">
-  <a class="wordmark" href="#top">najova<span>.</span></a>
-  <span>Made to grow.</span>
-</footer>
