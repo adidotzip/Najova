@@ -4,13 +4,13 @@
   function setTheme(dark) {
     isDark = dark;
     document.documentElement.dataset.theme = dark ? "dark" : "light";
-    localStorage.setItem("najova-theme", dark ? "dark" : "light");
+    localStorage.setItem("theme", dark ? "dark" : "light");
   }
   onMount(() => {
-    const saved = localStorage.getItem("najova-theme");
+    const saved = localStorage.getItem("theme");
     setTheme(saved ? saved === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches);
   });
-  function toggleTheme() { setTheme(!isDark); }
+  function toggleTheme() {\n    const root = document.documentElement;\n    root.classList.add("theme-transitioning");\n    setTheme(!isDark);\n    window.setTimeout(() => root.classList.remove("theme-transitioning"), 360);\n  }
 </script>
 
 <svelte:head>
