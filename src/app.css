@@ -1,172 +1,30 @@
-@import "m3-svelte/etc/styles.css";
-@import "m3-svelte/etc/recommended-styles.css";
-
-@function --m3-density(--size) {
-  result: var(--size);
-}
-
-:root {
-  color-scheme: light dark;
-  font-family: "Google Sans Rounded", "Google Sans", system-ui, sans-serif;
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  --m3c-surface: light-dark(#fbf4ff, #11062d);
-  --m3c-surface-container: light-dark(#f2eafa, #1b1038);
-  --m3c-on-surface: light-dark(#21172d, #eee5f7);
-  --m3c-on-surface-variant: light-dark(#62566e, #bcb0c8);
-  --m3c-primary: light-dark(#6550a4, #c9b7ff);
-  --m3c-outline-variant: light-dark(#ded2e8, #40334f);
-}
-
-@font-face {
-  font-family: "Google Sans Rounded";
-  src: url("https://raw.githubusercontent.com/tiwa244/Google-Sans-Rounded/main/GoogleSansRounded-Regular.ttf") format("truetype");
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Google Sans Rounded";
-  src: url("https://raw.githubusercontent.com/tiwa244/Google-Sans-Rounded/main/GoogleSansRounded-Medium.ttf") format("truetype");
-  font-style: normal;
-  font-weight: 500 600;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Google Sans Rounded";
-  src: url("https://raw.githubusercontent.com/tiwa244/Google-Sans-Rounded/main/GoogleSansRounded-Bold.ttf") format("truetype");
-  font-style: normal;
-  font-weight: 700 900;
-  font-display: swap;
-}
-
-:root[data-theme="light"] { color-scheme: light; }
-:root[data-theme="dark"] { color-scheme: dark; }
-
-* { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: 90px; }
-body {
-  margin: 0;
-  background: var(--m3c-surface);
-  color: var(--m3c-on-surface);
-  font-family: "Google Sans Rounded", "Google Sans", system-ui, sans-serif;
-  transition: background-color .2s ease, color .2s ease;
-}
-a { color: inherit; text-decoration: none; }
-::selection { background: color-mix(in srgb, var(--m3c-primary) 25%, transparent); }
-
-.site-header {
-  width: min(100% - 48px, 1040px);
-  min-height: 76px;
-  margin-inline: auto;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  border-bottom: 1px solid var(--m3c-outline-variant);
-}
-.site-header nav { display: flex; gap: 27px; }
-.site-header nav a, .docs-link {
-  color: var(--m3c-on-surface-variant);
-  font-size: 13px;
-  transition: color .18s ease;
-}
-.site-header nav a:hover, .docs-link:hover, .article-footer a:hover { color: var(--m3c-primary); }
-.header-actions { display: flex; align-items: center; gap: 17px; }
-.theme-toggle {
-  width: 34px;
-  height: 34px;
-  border: 0;
-  border-radius: 50%;
-  background: var(--m3c-surface-container);
-  color: var(--m3c-on-surface);
-  font-size: 19px;
-  cursor: pointer;
-}
-.docs-link { color: var(--m3c-primary); font-weight: 600; }
-
-.article {
-  width: min(100% - 48px, 700px);
-  margin: 0 auto;
-  padding: 82px 0 70px;
-}
-.article-meta {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  color: var(--m3c-on-surface-variant);
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: .12em;
-}
-.meta-dot { color: var(--m3c-primary); }
-h1 {
-  margin: 25px 0 20px;
-  font-size: clamp(43px, 7vw, 68px);
-  line-height: 1.04;
-  letter-spacing: -.075em;
-  font-weight: 700;
-}
-.intro {
-  max-width: 630px;
-  margin: 0;
-  color: var(--m3c-on-surface-variant);
-  font-size: clamp(17px, 2.3vw, 20px);
-  line-height: 1.7;
-}
-.article-rule {
-  height: 1px;
-  margin: 48px 0 44px;
-  background: var(--m3c-outline-variant);
-}
-.article section { margin: 0 0 42px; scroll-margin-top: 95px; }
-.article h2 {
-  margin: 0 0 13px;
-  font-size: 23px;
-  line-height: 1.25;
-  letter-spacing: -.045em;
-}
-.article section p {
-  margin: 0 0 13px;
-  color: var(--m3c-on-surface-variant);
-  font-size: 15px;
-  line-height: 1.85;
-}
-.article strong { color: var(--m3c-on-surface); font-weight: 600; }
-.article .note { font-size: 13px; }
-.article-footer {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 18px;
-  margin-top: 55px;
-  padding-top: 22px;
-  border-top: 1px solid var(--m3c-outline-variant);
-}
-.article-footer p {
-  margin: 0;
-  color: var(--m3c-on-surface-variant);
-  font-size: 13px;
-}
-.article-footer a { color: var(--m3c-primary); font-size: 13px; font-weight: 600; }
-
-@media (max-width: 560px) {
-  .site-header { width: min(100% - 36px, 700px); min-height: 68px; }
-  .site-header nav { gap: 14px; }
-  .site-header nav a { font-size: 12px; }
-  .header-actions { gap: 9px; }
-  .docs-link { font-size: 12px; }
-  .article { width: min(100% - 40px, 700px); padding-top: 63px; }
-  h1 { font-size: clamp(42px, 12vw, 58px); }
-  .article-rule { margin: 38px 0 35px; }
-  .article h2 { font-size: 21px; }
-  .article section p { font-size: 14px; }
-}
-@media (max-width: 390px) {
-  .site-header nav { gap: 10px; }
-  .site-header nav a { font-size: 11px; }
-  .docs-link { font-size: 11px; }
-}
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
-}
+@font-face{font-family:"Google Sans Flex Rounded";src:url("https://raw.githubusercontent.com/tiwa244/Google-Sans-Rounded/main/GoogleSansRounded-Regular.ttf") format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:"Google Sans Flex Rounded";src:url("https://raw.githubusercontent.com/tiwa244/Google-Sans-Rounded/main/GoogleSansRounded-Medium.ttf") format("truetype");font-weight:500;font-display:swap}
+@font-face{font-family:"Google Sans Flex Rounded";src:url("https://raw.githubusercontent.com/tiwa244/Google-Sans-Rounded/main/GoogleSansRounded-Bold.ttf") format("truetype");font-weight:700;font-display:swap}
+:root{color-scheme:light dark;--m3-font:"Google Sans Flex Rounded",system-ui,sans-serif;font-family:var(--m3-font);font-synthesis:none;text-rendering:optimizeLegibility;--m3c-surface:light-dark(#fbf4ff,#11062d);--m3c-surface-container-low:light-dark(#f5eeff,#160a36);--m3c-surface-container:light-dark(#ede4ff,#1d103f);--m3c-surface-container-high:light-dark(#e8ddff,#231649);--m3c-on-surface:light-dark(#32284f,#ebe1ff);--m3c-on-surface-variant:light-dark(#60557f,#b1a4d3);--m3c-outline:light-dark(#7c709c,#7a6f9b);--m3c-outline-variant:light-dark(#b3a6d5,#4c426a);--m3c-primary:light-dark(#4d3fe2,#a8a4ff);--m3c-secondary:light-dark(#6448b1,#ab8ffd);--m3c-tertiary:light-dark(#983670,#ff9dcf)}
+:root[data-theme="dark"]{color-scheme:dark}:root[data-theme="light"]{color-scheme:light}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{min-width:320px;min-height:100vh;margin:0;overflow-x:hidden;background:var(--m3c-surface);color:var(--m3c-on-surface);font-family:var(--m3-font);animation:content-in 420ms cubic-bezier(.2,0,0,1) both}
+a{color:inherit;text-decoration:none}button{font:inherit}::selection{background:var(--m3c-primary);color:var(--m3c-on-surface)}:focus-visible{outline:2px solid var(--m3c-primary);outline-offset:3px}
+.material-symbols-rounded{font-family:"Material Symbols Rounded";font-weight:normal;font-style:normal;line-height:1;letter-spacing:normal;text-transform:none;display:inline-block;white-space:nowrap;direction:ltr;-webkit-font-feature-settings:"liga";-webkit-font-smoothing:antialiased;font-variation-settings:"FILL" 0,"wght" 400,"GRAD" 0,"opsz" 24}
+.site-header,main{width:min(100% - 40px,760px);margin-inline:auto}
+.site-header{display:flex;align-items:center;justify-content:space-between;min-height:76px;border-bottom:1px solid var(--m3c-outline-variant)}
+.site-header nav{display:flex;align-items:center;gap:22px}.site-header nav a,.docs-link{color:var(--m3c-on-surface-variant);font-size:13px;transition:color 180ms ease}
+.site-header nav a:hover,.docs-link:hover{color:var(--m3c-primary)}
+.header-actions{display:flex;align-items:center;gap:14px}
+.theme-toggle{display:grid;width:38px;height:38px;place-items:center;border:0;border-radius:50%;background:var(--m3c-primary);color:var(--m3c-on-surface);cursor:pointer;transition:background-color 180ms ease,box-shadow 180ms ease}
+.theme-toggle:hover{background:var(--m3c-secondary);box-shadow:0 0 0 3px color-mix(in srgb,var(--m3c-primary) 14%,transparent)}.theme-toggle .material-symbols-rounded{font-size:21px}
+.docs-link{color:var(--m3c-primary);font-weight:600}
+main{min-height:calc(100vh - 76px);padding-block:52px 80px}.article{max-width:700px;margin-inline:auto}
+.article-header{margin-bottom:36px}.article-header h1{margin:0 0 15px;color:var(--m3c-on-surface);font-size:clamp(36px,6vw,58px);font-weight:700;line-height:1.1;letter-spacing:-2px}
+.article-description{margin:0;color:var(--m3c-on-surface-variant);font-size:17px;line-height:1.7}
+.article-content{font-size:16px;line-height:1.85}.article-content h2,.article-content h3{margin-top:2em;margin-bottom:.65em;color:var(--m3c-on-surface);line-height:1.25}
+.article-content h2{font-size:27px}.article-content p,.article-content ul,.article-content ol,.article-content blockquote{color:var(--m3c-on-surface-variant)}
+.article-content blockquote{margin:26px 0;padding:8px 0 8px 20px;border-left:3px solid var(--m3c-tertiary)}
+.article-content strong{color:var(--m3c-on-surface)}.article-content small{font-size:13px}
+.article-end{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:48px;padding-top:20px;border-top:1px solid var(--m3c-outline-variant);font-size:13px}
+.article-end p{margin:0;color:var(--m3c-on-surface-variant)}.article-end a{color:var(--m3c-primary);font-weight:600}
+@keyframes content-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:620px){.site-header,main{width:min(100% - 32px,760px)}main{padding-block:40px 60px}.site-header nav{gap:13px}.site-header nav a,.docs-link{font-size:12px}.header-actions{gap:8px}.article-header h1{font-size:clamp(36px,10vw,52px)}.article-description{font-size:16px}.article-content{font-size:15px}.article-content h2{font-size:24px}.article-end{align-items:flex-start;flex-direction:column}}
+@media(max-width:390px){.site-header nav{gap:9px}.site-header nav a,.docs-link{font-size:11px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}body{animation:none}*,*::before,*::after{transition:none!important}}
