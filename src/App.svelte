@@ -26,8 +26,9 @@
     <a href="#roadmap">Roadmap</a>
   </nav>
   <div class="header-actions">
-    <button class="theme-toggle" type="button" onclick={toggleTheme} aria-label={isDark ? "Switch to light theme" : "Switch to dark theme"}>
-      <span class="material-symbols-rounded">{isDark ? "light_mode" : "dark_mode"}</span>
+    <button class="theme-toggle" type="button" onclick={toggleTheme} aria-label="Toggle color theme" title="Toggle theme">
+      <span class="material-symbols-rounded theme-icon sun-icon" class:icon-visible={isDark} aria-hidden="true">light_mode</span>
+      <span class="material-symbols-rounded theme-icon moon-icon" class:icon-visible={!isDark} aria-hidden="true">dark_mode</span>
     </button>
     <a class="docs-link" href="https://docs.najova.com/" target="_blank" rel="noreferrer">Documentation ↗</a>
   </div>
