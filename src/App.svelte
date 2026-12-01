@@ -10,7 +10,12 @@
     const saved = localStorage.getItem("theme");
     setTheme(saved ? saved === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches);
   });
-  function toggleTheme() {\n    const root = document.documentElement;\n    root.classList.add("theme-transitioning");\n    setTheme(!isDark);\n    window.setTimeout(() => root.classList.remove("theme-transitioning"), 360);\n  }
+  function toggleTheme() {
+    const root = document.documentElement;
+    root.classList.add("theme-transitioning");
+    setTheme(!isDark);
+    window.setTimeout(() => root.classList.remove("theme-transitioning"), 360);
+  }
 </script>
 
 <svelte:head>
