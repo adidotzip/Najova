@@ -56,23 +56,15 @@ body {
 a { color: inherit; text-decoration: none; }
 ::selection { background: color-mix(in srgb, var(--m3c-primary) 25%, transparent); }
 
-.site-header, .site-footer {
+.site-header {
   width: min(100% - 48px, 1040px);
+  min-height: 76px;
   margin-inline: auto;
   display: flex;
   align-items: center;
   justify-content: space-between;
-}
-.site-header {
-  min-height: 76px;
   border-bottom: 1px solid var(--m3c-outline-variant);
 }
-.wordmark {
-  font-size: 21px;
-  font-weight: 700;
-  letter-spacing: -.07em;
-}
-.wordmark span { color: var(--m3c-primary); }
 .site-header nav { display: flex; gap: 27px; }
 .site-header nav a, .docs-link {
   color: var(--m3c-on-surface-variant);
@@ -157,17 +149,9 @@ h1 {
   font-size: 13px;
 }
 .article-footer a { color: var(--m3c-primary); font-size: 13px; font-weight: 600; }
-.site-footer {
-  min-height: 72px;
-  border-top: 1px solid var(--m3c-outline-variant);
-  color: var(--m3c-on-surface-variant);
-  font-size: 12px;
-}
-.site-footer .wordmark { color: var(--m3c-on-surface); font-size: 17px; }
 
 @media (max-width: 560px) {
-  .site-header, .site-footer { width: min(100% - 36px, 700px); }
-  .site-header { min-height: 68px; }
+  .site-header { width: min(100% - 36px, 700px); min-height: 68px; }
   .site-header nav { gap: 14px; }
   .site-header nav a { font-size: 12px; }
   .header-actions { gap: 9px; }
